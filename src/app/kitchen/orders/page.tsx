@@ -59,7 +59,7 @@ export default function KitchenOrdersPage() {
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "orders" },
-        async (payload) => {
+        async (payload: any) => {
           // Fetch full order with items
           const { data } = await getSupabase()
             .from("orders")
@@ -79,7 +79,7 @@ export default function KitchenOrdersPage() {
       .on(
         "postgres_changes",
         { event: "UPDATE", schema: "public", table: "orders" },
-        (payload) => {
+        (payload: any) => {
           setOrders((prev) =>
             prev.map((o) =>
               o.id === payload.new.id

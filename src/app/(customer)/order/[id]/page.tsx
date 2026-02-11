@@ -39,7 +39,7 @@ export default function OrderTrackingPage() {
           table: "orders",
           filter: `id=eq.${id}`,
         },
-        (payload) => {
+        (payload: any) => {
           setOrder((prev) =>
             prev ? { ...prev, ...payload.new } : prev
           );

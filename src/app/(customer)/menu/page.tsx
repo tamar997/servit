@@ -53,7 +53,7 @@ export default function MenuPage() {
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "menu_items" },
-        (payload) => {
+        (payload: any) => {
           if (payload.eventType === "INSERT") {
             const newItem = payload.new as MenuItem;
             if (newItem.available) {
