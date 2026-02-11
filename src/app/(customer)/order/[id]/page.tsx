@@ -152,7 +152,10 @@ export default function OrderTrackingPage() {
           </div>
         </div>
 
-        <div className="text-center">
+        <div className="text-center flex justify-center gap-3">
+          <Link href="/orders" className="btn-secondary inline-block">
+            All Orders
+          </Link>
           <Link href="/menu" className="btn-primary inline-block">
             Order More
           </Link>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { getSupabase } from "@/lib/supabase";
 import { Category, MenuItem } from "@/types/database";
 import MenuItemCard from "@/components/MenuItemCard";
@@ -119,15 +120,23 @@ export default function MenuPage() {
             <h1 className="text-xl font-bold text-primary-600">SerVit</h1>
             <p className="text-xs text-gray-400">Table {tableNumber}</p>
           </div>
-          <button
-            onClick={() => {
-              localStorage.removeItem("tableNumber");
-              router.push("/");
-            }}
-            className="text-sm text-gray-400 hover:text-gray-600"
-          >
-            Change Table
-          </button>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/orders"
+              className="text-sm text-primary-500 hover:text-primary-700 font-medium"
+            >
+              My Orders
+            </Link>
+            <button
+              onClick={() => {
+                localStorage.removeItem("tableNumber");
+                router.push("/");
+              }}
+              className="text-sm text-gray-400 hover:text-gray-600"
+            >
+              Change Table
+            </button>
+          </div>
         </div>
 
         {/* Category tabs */}
